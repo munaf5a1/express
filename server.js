@@ -1,7 +1,7 @@
 const express = require("express");
 // const morgan = require("morgan");
 
-const app = express()
+const app = express();
 
 let courses = [
   { id: 1, name: "java" },
@@ -27,3 +27,19 @@ app.post("/create",(req, res)=>{
 })
 
 app.listen(8081); 
+
+app.listen(8082, ()=>{
+  console.log("Server Started!")
+})
+
+app.get('/', (req, res)=>{
+    res.send("Hello from Scaler");
+})
+
+app.get('/about', (req, res)=>{
+    res.send("I am at about page!");
+})
+
+app.get('/contact', (req, res)=>{
+  console.log("Contact me at abcd@gmail.com");
+})
